@@ -1,0 +1,76 @@
+---
+// Roadmap de hitos — mismo patrón visual que "Tu pedido, paso a paso" de Homefood
+// (círculos numerados unidos por línea punteada, vertical en mobile). Ver CLAUDE.md §5.
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Step {
+	icon: IconName;
+	title: string;
+	description: string;
+}
+
+interface Props {
+	steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-4">
+	{
+		steps.map((step, i) => (
+			<li class="hf-timeline-step relative flex gap-5 text-left sm:flex-col sm:items-center sm:gap-3 sm:text-center">
+				<div
+					class:list={[
+						"hf-timeline-icon relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl",
+						i === steps.length - 1 ? "bg-primary text-white" : "bg-cream text-primary",
+					]}
+				>
+					<Icon name={step.icon} class="h-7 w-7" />
+					<span
+						class:list={[
+							"absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full text-[0.78rem] font-bold text-white",
+							i === steps.length - 1 ? "bg-accent" : "bg-primary",
+						]}
+					>
+						{i + 1}
+					</span>
+				</div>
+				<div>
+					<h3 class="font-display text-base font-semibold text-primary-dark sm:mt-2">{step.title}</h3>
+					<p class="mt-1 max-w-[24ch] text-small text-muted sm:mx-auto">{step.description}</p>
+				</div>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	/* Tramo horizontal (desktop): une el hito anterior con el actual */
+	.hf-timeline-step:not(:first-child)::before {
+		content: "";
+		position: absolute;
+		display: none;
+		top: 31px;
+		left: calc(-50% + 44px);
+		right: calc(50% + 44px);
+		border-top: 3px dashed var(--color-accent);
+	}
+	@media (min-width: 640px) {
+		.hf-timeline-step:not(:first-child)::before {
+			display: block;
+		}
+	}
+
+	/* Tramo vertical (mobile) */
+	@media (max-width: 639px) {
+		.hf-timeline-step:not(:last-child)::after {
+			content: "";
+			position: absolute;
+			left: 31px;
+			top: 64px;
+			bottom: -2rem;
+			border-left: 3px dashed var(--color-accent);
+		}
+	}
+</style>

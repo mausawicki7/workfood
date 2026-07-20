@@ -1,29 +1,88 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ValueCard from "../components/ValueCard.astro";
+import TestimonialCarousel from "../components/TestimonialCarousel.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import { testimonials } from "../data/testimonials";
+import { site } from "../data/site";
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<link
-			rel="preconnect"
-			href="https://fonts.googleapis.com"
-		/>
-		<link
-			rel="preconnect"
-			href="https://fonts.gstatic.com"
-			crossorigin
-		/>
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap"
-		/>
-		<title>Workfood — Viandas empresariales</title>
-	</head>
-	<body>
-		<h1 class="p-8 font-display text-x-large text-primary">Workfood</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Workfood — Almuerzos caseros para empresas y familias"
+	description="En Workfood llevamos sabor y nutrición a la mesa, con almuerzos caseros para empresas y familias, listos para disfrutar. Más de 20 años de trayectoria."
+>
+	<section class="mx-auto max-w-wide px-6 pb-20 pt-16 sm:pt-24">
+		<div class="grid items-center gap-12 lg:grid-cols-2">
+			<div>
+				<h1 class="font-display text-xx-large font-semibold leading-[1.05] text-primary-dark">
+					Almuerzos ricos y equilibrados
+				</h1>
+				<p class="mt-6 max-w-lg text-medium text-muted">
+					En Workfood llevamos sabor y nutrición a la mesa, con almuerzos caseros para empresas y familias, listos
+					para disfrutar.
+				</p>
+
+				<div class="mt-8 grid gap-4 sm:grid-cols-2">
+					<a
+						href="/viandas-empresariales"
+						class="rounded-lg bg-primary p-5 text-white shadow-md transition-transform hover:scale-[1.02]"
+					>
+						<p class="text-small font-semibold uppercase tracking-wide text-white/70">Almuerzos</p>
+						<p class="mt-1 font-display text-lg font-semibold">Para empresas →</p>
+					</a>
+					<a
+						href={site.homefoodUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="rounded-lg border border-primary/20 bg-cream p-5 text-primary-dark shadow-sm transition-transform hover:scale-[1.02]"
+					>
+						<p class="text-small font-semibold uppercase tracking-wide text-muted">Viandas</p>
+						<p class="mt-1 font-display text-lg font-semibold">Para tu hogar, conocé Homefood →</p>
+					</a>
+				</div>
+			</div>
+
+			<div class="aspect-[4/3] rounded-lg bg-accent-soft shadow-lg lg:aspect-square"></div>
+		</div>
+	</section>
+
+	<section class="bg-cream py-20">
+		<div class="mx-auto max-w-wide px-6">
+			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
+				¿Por qué elegirnos?
+			</h2>
+			<div class="mt-10 grid gap-6 sm:grid-cols-3">
+				<ValueCard
+					icon="compass"
+					title="+20 años de trayectoria"
+					description="Empezamos como un proyecto familiar y hoy acompañamos a decenas de empresas de Buenos Aires."
+				/>
+				<ValueCard
+					icon="clock"
+					title="Puntualidad"
+					description="Entregamos en el horario acordado, todos los días, sin sorpresas para tu equipo."
+				/>
+				<ValueCard
+					icon="leaf"
+					title="Precio sin sacrificar calidad"
+					description="Ingredientes frescos y menús variados, con una relación precio-calidad pensada para empresas."
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-20">
+		<div class="mx-auto max-w-wide px-6">
+			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
+				Lo que dicen las empresas que ya confían en nosotros
+			</h2>
+			<TestimonialCarousel testimonials={testimonials} />
+		</div>
+	</section>
+
+	<section class="pb-20">
+		<div class="mx-auto max-w-wide px-6">
+			<QuoteForm />
+		</div>
+	</section>
+</BaseLayout>

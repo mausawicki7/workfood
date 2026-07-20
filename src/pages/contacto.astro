@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import MapEmbed from "../components/MapEmbed.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+	title="Contacto — Workfood"
+	description="Pedí tu presupuesto de viandas empresariales. Calidad, puntualidad y precios competitivos. Encontrá nuestra dirección, teléfono y mail."
+>
+	<Hero
+		eyebrow="Viandas empresariales"
+		title="Pedí tu presupuesto"
+		subtitle="Calidad, puntualidad & precios competitivos."
+	/>
+
+	<section class="mx-auto max-w-wide px-6 pb-20">
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+			<div class="grid gap-6">
+				<div class="flex items-start gap-3">
+					<Icon name="map-pin" class="mt-1 h-5 w-5 shrink-0 text-primary" />
+					<div>
+						<p class="font-semibold text-ink">Dirección</p>
+						<p class="text-muted">{site.address}</p>
+					</div>
+				</div>
+				<div class="flex items-start gap-3">
+					<Icon name="phone" class="mt-1 h-5 w-5 shrink-0 text-primary" />
+					<div>
+						<p class="font-semibold text-ink">Teléfono / WhatsApp</p>
+						<a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-primary">
+							{site.phoneDisplay}
+						</a>
+					</div>
+				</div>
+				<div class="flex items-start gap-3">
+					<Icon name="mail" class="mt-1 h-5 w-5 shrink-0 text-primary" />
+					<div>
+						<p class="font-semibold text-ink">Mail</p>
+						<a href={`mailto:${site.email}`} class="text-muted hover:text-primary">{site.email}</a>
+					</div>
+				</div>
+
+				<MapEmbed />
+			</div>
+
+			<QuoteForm
+				heading="Escribinos tu consulta"
+				description="Completá el formulario y te respondemos a la brevedad."
+			/>
+		</div>
+	</section>
+</BaseLayout>

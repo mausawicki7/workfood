@@ -1,0 +1,137 @@
+---
+// Carrusel portado de testimonial-carousel.js (Homefood) — JS vanilla,
+// independiente de WordPress, ver CLAUDE.md §5.
+import type { Testimonial } from "../data/testimonials";
+
+interface Props {
+	testimonials: Testimonial[];
+}
+
+const { testimonials } = Astro.props;
+---
+
+<div class="mx-auto mt-10 max-w-3xl" data-hf-carousel>
+	<div class="overflow-hidden">
+		<ul class="flex list-none p-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" data-hf-carousel-track>
+			{
+				testimonials.map((t) => (
+					<li class="w-full shrink-0 grow-0 basis-full p-1">
+						<figure class="mx-auto max-w-xl rounded-lg bg-cream p-8 text-center sm:p-12">
+							<span class="block font-display text-5xl leading-none text-accent" aria-hidden="true">"</span>
+							<blockquote class="mt-2 font-display text-lg italic leading-relaxed text-primary-dark">
+								{t.quote}
+							</blockquote>
+							<figcaption class="mt-5 text-small font-semibold uppercase tracking-wide text-muted">
+								{t.author}
+								{t.detail && <span class="block font-normal normal-case tracking-normal text-muted/80">{t.detail}</span>}
+							</figcaption>
+						</figure>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="mt-6 flex items-center justify-center gap-5">
+		<button
+			type="button"
+			data-hf-carousel-prev
+			aria-label="Testimonio anterior"
+			class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white text-primary-dark transition-colors hover:bg-accent-soft"
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-[18px] w-[18px]"><path d="m15 18-6-6 6-6" /></svg>
+		</button>
+		<div class="flex items-center gap-2" data-hf-carousel-dots></div>
+		<button
+			type="button"
+			data-hf-carousel-next
+			aria-label="Testimonio siguiente"
+			class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white text-primary-dark transition-colors hover:bg-accent-soft"
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-[18px] w-[18px]"><path d="m9 18 6-6-6-6" /></svg>
+		</button>
+	</div>
+</div>
+
+<script>
+	function initCarousels() {
+		document.querySelectorAll<HTMLElement>("[data-hf-carousel]").forEach((root) => {
+			const track = root.querySelector<HTMLElement>("[data-hf-carousel-track]");
+			const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-hf-carousel-track] > li"));
+			const dotsWrap = root.querySelector<HTMLElement>("[data-hf-carousel-dots]");
+			const prevBtn = root.querySelector<HTMLButtonElement>("[data-hf-carousel-prev]");
+			const nextBtn = root.querySelector<HTMLButtonElement>("[data-hf-carousel-next]");
+			if (!track || !dotsWrap || !prevBtn || !nextBtn || !slides.length) return;
+
+			let index = 0;
+			let timer: ReturnType<typeof setInterval> | undefined;
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+			const dots = slides.map((_, i) => {
+				const dot = document.createElement("button");
+				dot.type = "button";
+				dot.className = "h-2.5 w-2.5 rounded-full bg-ink/15 transition-transform data-[active=true]:scale-[1.3] data-[active=true]:bg-accent";
+				dot.setAttribute("aria-label", `Ir al testimonio ${i + 1}`);
+				dot.addEventListener("click", () => {
+					goTo(i);
+					restartAutoplay();
+				});
+				dotsWrap.appendChild(dot);
+				return dot;
+			});
+
+			function update() {
+				track!.style.transform = `translateX(-${index * 100}%)`;
+				dots.forEach((dot, i) => dot.setAttribute("data-active", String(i === index)));
+			}
+
+			function goTo(i: number) {
+				index = (i + slides.length) % slides.length;
+				update();
+			}
+
+			function next() {
+				goTo(index + 1);
+			}
+			function prev() {
+				goTo(index - 1);
+			}
+
+			function restartAutoplay() {
+				if (reduceMotion) return;
+				clearInterval(timer);
+				timer = setInterval(next, 6000);
+			}
+
+			prevBtn.addEventListener("click", () => {
+				prev();
+				restartAutoplay();
+			});
+			nextBtn.addEventListener("click", () => {
+				next();
+				restartAutoplay();
+			});
+			root.addEventListener("mouseenter", () => clearInterval(timer));
+			root.addEventListener("mouseleave", restartAutoplay);
+			root.addEventListener("focusin", () => clearInterval(timer));
+			root.addEventListener("focusout", restartAutoplay);
+
+			let startX: number | null = null;
+			track.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+			track.addEventListener("touchend", (e) => {
+				if (startX === null) return;
+				const delta = e.changedTouches[0].clientX - startX;
+				if (Math.abs(delta) > 40) {
+					delta < 0 ? next() : prev();
+					restartAutoplay();
+				}
+				startX = null;
+			});
+
+			update();
+			restartAutoplay();
+		});
+	}
+
+	initCarousels();
+</script>

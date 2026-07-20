@@ -1,0 +1,72 @@
+/*
+  Tokens de diseño portados desde el tema de Homefood
+  (D:\MausaDev\HOMEFOOD\wp-content\themes\homefood\theme.json y assets/css/style.css).
+  Mismo sistema de marca, logo propio de Workfood — ver CLAUDE.md §3 y §6.
+*/
+@import "tailwindcss";
+
+@theme {
+	/* Paleta */
+	--color-base: #ffffff;
+	--color-cream: #f7f5ee;
+	--color-ink: #1d1d1b;
+	--color-muted: #57657c;
+	--color-primary: #1e6c4f;
+	--color-primary-dark: #134432;
+	--color-accent: #54ac40;
+	--color-accent-soft: #e7f2df;
+	--color-rust: #c1502e;
+
+	/* Tipografía */
+	--font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+	--font-body: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+	--text-small: 0.875rem;
+	--text-medium: 1.0625rem;
+	--text-large: 1.5rem;
+	--text-x-large: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+	--text-xx-large: clamp(2.75rem, 2rem + 3.75vw, 4.75rem);
+
+	/* Radios */
+	--radius-sm: 10px;
+	--radius-md: 18px;
+	--radius-lg: 28px;
+	--radius-full: 999px;
+
+	/* Sombras */
+	--shadow-sm: 0 1px 2px rgba(29, 29, 27, 0.06), 0 1px 1px rgba(29, 29, 27, 0.04);
+	--shadow-md: 0 8px 24px rgba(19, 68, 50, 0.10), 0 2px 6px rgba(19, 68, 50, 0.06);
+	--shadow-lg: 0 24px 48px rgba(19, 68, 50, 0.16), 0 8px 16px rgba(19, 68, 50, 0.08);
+
+	/* Easing */
+	--ease-hf: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Layout */
+	--breakpoint-content: 760px;
+	--breakpoint-wide: 1280px;
+}
+
+@layer base {
+	body {
+		font-family: var(--font-body);
+		color: var(--color-ink);
+		background: var(--color-base);
+		line-height: 1.6;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	a {
+		color: var(--color-primary);
+		transition: color 0.2s var(--ease-hf);
+	}
+}

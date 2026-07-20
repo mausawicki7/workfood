@@ -13,7 +13,7 @@ interface Props {
 
 const {
 	heading = "Pedí tu presupuesto",
-	description = "Contanos cuántos empleados sos y te armamos una propuesta a medida. Respondemos por WhatsApp, mail o el formulario.",
+	description = "Contanos cuántos empleados tiene tu empresa y te armamos una propuesta a medida. Respondemos por WhatsApp, mail o el formulario.",
 	showPeopleRange = false,
 } = Astro.props;
 ---
@@ -82,7 +82,7 @@ const {
 			showPeopleRange && (
 				<div class="grid gap-1.5">
 					<label for="qf-people" class="text-small font-medium text-ink">
-						Cantidad de personas
+						Cantidad de empleados
 					</label>
 					<select
 						id="qf-people"

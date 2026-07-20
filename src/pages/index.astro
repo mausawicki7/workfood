@@ -8,18 +8,18 @@ import { site } from "../data/site";
 ---
 
 <BaseLayout
-	title="Workfood — Almuerzos caseros para empresas y familias"
-	description="En Workfood llevamos sabor y nutrición a la mesa, con almuerzos caseros para empresas y familias, listos para disfrutar. Más de 20 años de trayectoria."
+	title="Workfood — Viandas Empresariales en Buenos Aires"
+	description="Viandas empresariales caseras para el comedor de tu empresa en Buenos Aires. +20 años de trayectoria, puntualidad y modalidad puerta a puerta o asistida. Pedí tu cotización."
 >
 	<section class="mx-auto max-w-wide px-6 pb-20 pt-16 sm:pt-24">
 		<div class="grid items-center gap-12 lg:grid-cols-2">
 			<div>
 				<h1 class="font-display text-xx-large font-semibold leading-[1.05] text-primary-dark">
-					Almuerzos ricos y equilibrados
+					Almuerzos caseros para el comedor de tu empresa
 				</h1>
 				<p class="mt-6 max-w-lg text-medium text-muted">
-					En Workfood llevamos sabor y nutrición a la mesa, con almuerzos caseros para empresas y familias, listos
-					para disfrutar.
+					En Workfood llevamos sabor y nutrición al comedor de tu empresa, con almuerzos caseros listos para
+					disfrutar. Si buscás algo para tu casa, conocé Homefood.
 				</p>
 
 				<div class="mt-8 grid gap-4 sm:grid-cols-2">
@@ -28,7 +28,7 @@ import { site } from "../data/site";
 						class="rounded-lg bg-primary p-5 text-white shadow-md transition-transform hover:scale-[1.02]"
 					>
 						<p class="text-small font-semibold uppercase tracking-wide text-white/70">Almuerzos</p>
-						<p class="mt-1 font-display text-lg font-semibold">Para empresas →</p>
+						<p class="mt-1 font-display text-lg font-semibold">Viandas empresariales →</p>
 					</a>
 					<a
 						href={site.homefoodUrl}
@@ -55,7 +55,7 @@ import { site } from "../data/site";
 				<ValueCard
 					icon="compass"
 					title="+20 años de trayectoria"
-					description="Empezamos como un proyecto familiar y hoy acompañamos a decenas de empresas de Buenos Aires."
+					description="Empezamos como un proyecto familiar y hoy resolvemos el almuerzo de empresas de Buenos Aires todos los días."
 				/>
 				<ValueCard
 					icon="clock"
@@ -68,6 +68,11 @@ import { site } from "../data/site";
 					description="Ingredientes frescos y menús variados, con una relación precio-calidad pensada para empresas."
 				/>
 			</div>
+			<p class="mt-8 text-center">
+				<a href="/nosotros" class="text-small font-semibold text-primary hover:text-primary-dark">
+					Conocé nuestra historia →
+				</a>
+			</p>
 		</div>
 	</section>
 
@@ -82,7 +87,10 @@ import { site } from "../data/site";
 
 	<section class="pb-20">
 		<div class="mx-auto max-w-wide px-6">
-			<QuoteForm />
+			<QuoteForm
+				heading="Contanos qué necesita tu empresa"
+				description="Sea cual sea el tamaño de tu equipo, te armamos una propuesta de almuerzos a medida. Respondemos por WhatsApp, mail o el formulario."
+			/>
 		</div>
 	</section>
 </BaseLayout>

@@ -5,6 +5,7 @@ import ValueCard from "../components/ValueCard.astro";
 import ModalityCompare from "../components/ModalityCompare.astro";
 import TestimonialCarousel from "../components/TestimonialCarousel.astro";
 import QuoteForm from "../components/QuoteForm.astro";
+import { site } from "../data/site";
 import { testimonials } from "../data/testimonials";
 
 const razones = [
@@ -29,20 +30,20 @@ const razones = [
 ---
 
 <BaseLayout
-	title="Viandas Empresariales — Workfood"
-	description="Más de 20 años acompañando empresas de Buenos Aires con viandas listas o asistidas. Pedí tu presupuesto según la cantidad de empleados de tu empresa."
+	title="Viandas Empresariales en Buenos Aires | Workfood"
+	description="Servicio de almuerzo corporativo con certificación SENASA, 11 platos diarios y opciones para dietas especiales. Modalidad puerta a puerta o asistida. Cotizá según tu equipo."
 >
 	<Hero
 		eyebrow="Almuerzos empresariales"
 		title="Viandas empresariales"
-		subtitle="Más de 20 años acompañando empresas de Buenos Aires con nuestras viandas listas o asistidas."
+		subtitle="Más de 20 años acompañando empresas de Buenos Aires con nuestro servicio de almuerzo corporativo, en modalidad puerta a puerta o asistida."
 	/>
 
 	<section class="mx-auto max-w-wide px-6 pb-20">
 		<p class="max-w-2xl text-medium text-muted">
-			Trabajamos con ingredientes frescos y una amplia variedad de menús, con un servicio puntual pensado para el
-			ritmo de una oficina. Además, tenemos opciones para necesidades alimenticias distintas: celíacos,
-			hipertensos y dietas estrictas.
+			Trabajamos con ingredientes frescos y una amplia variedad de menús, con un servicio de almuerzo corporativo
+			puntual pensado para el ritmo de una oficina. Además, tenemos opciones para necesidades alimenticias
+			distintas: celíacos, hipertensos y dietas estrictas.
 		</p>
 
 		<div class="mt-10 grid gap-6 sm:grid-cols-3">
@@ -67,9 +68,39 @@ const razones = [
 	<section class="py-20">
 		<div class="mx-auto max-w-wide px-6">
 			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
-				Lo que dicen las empresas que ya confían en nosotros
+				Empresas que ya resolvieron su comedor con nosotros
 			</h2>
 			<TestimonialCarousel testimonials={testimonials} />
+		</div>
+	</section>
+
+	<section class="bg-cream py-20">
+		<div class="mx-auto max-w-wide px-6">
+			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
+				Antes de que lo preguntes
+			</h2>
+			<div class="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+				<ValueCard
+					icon="package"
+					title="Facturación"
+					description="Facturamos directamente a tu empresa, como corresponde a un servicio corporativo."
+				/>
+				<div class="rounded-lg border border-primary/15 bg-white p-8 shadow-sm">
+					<h3 class="font-display text-lg font-semibold text-primary-dark">¿Tenés una situación puntual?</h3>
+					<p class="mt-2 text-small text-muted">
+						Un evento, una visita, un cambio de última hora: contanos por WhatsApp y te respondemos antes de
+						cotizar.
+					</p>
+					<a
+						href={site.whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-4 inline-flex items-center gap-1 text-small font-semibold text-primary hover:text-primary-dark"
+					>
+						Escribinos por WhatsApp →
+					</a>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -77,7 +108,7 @@ const razones = [
 		<div class="mx-auto max-w-wide px-6">
 			<QuoteForm
 				heading="Pedí tu presupuesto"
-				description="Contanos cuántos empleados sos y te armamos una propuesta a medida."
+				description="Contanos cuántos empleados tiene tu empresa y te armamos una propuesta a medida."
 				showPeopleRange
 			/>
 		</div>

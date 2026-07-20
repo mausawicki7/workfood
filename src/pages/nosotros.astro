@@ -20,8 +20,8 @@ const valores = [
 	},
 	{
 		icon: "salad" as const,
-		title: "Calidad gourmet",
-		description: "Recetas caseras pensadas por nuestro equipo de cocina, no de una fábrica de viandas.",
+		title: "Calidad casera",
+		description: "Recetas caseras pensadas por nuestro propio equipo de cocina, con el mismo cuidado de siempre — no venimos de una fábrica de viandas.",
 	},
 	{
 		icon: "leaf" as const,
@@ -67,14 +67,14 @@ const historia = [
 	{
 		icon: "compass" as const,
 		title: "En la actualidad",
-		description: "Es una de las líneas principales del negocio, con empresas de toda la zona norte del GBA.",
+		description: "Hoy es una de las líneas principales del negocio, acompañando a empresas de Buenos Aires.",
 	},
 ];
 ---
 
 <BaseLayout
-	title="Nosotros — Workfood"
-	description="Más de 20 años resolviendo el almuerzo en la oficina, con calidad, puntualidad y precios competitivos. Conocé la historia y los valores de Workfood."
+	title="Nosotros — +20 Años en Viandas Empresariales | Workfood"
+	description="Conocé la historia de Workfood: más de 20 años resolviendo el almuerzo de empresas de Buenos Aires con calidad, puntualidad y elaboración propia. Descubrí quiénes somos."
 >
 	<Hero
 		eyebrow="+20 años de experiencia"
@@ -86,15 +86,21 @@ const historia = [
 		<div class="max-w-2xl">
 			<h2 class="font-display text-large font-semibold text-primary-dark">Empatía y trabajo en equipo</h2>
 			<p class="mt-4 text-medium text-muted">
-				En Workfood creemos que un buen almuerzo empresarial se construye igual que se construye un buen equipo:
-				escuchando, coordinando y cuidando cada detalle. Esa misma lógica la aplicamos puertas adentro, y se nota
-				en cómo tratamos a cada empresa que confía en nosotros.
+				En Workfood creemos que un buen servicio de almuerzo corporativo se construye igual que se construye un
+				buen equipo: escuchando a cada empresa, coordinando cada entrega y cuidando cada detalle del comedor. Esa
+				misma lógica la aplicamos puertas adentro, y se nota en cómo tratamos a cada empresa que confía en
+				nosotros.
 			</p>
 		</div>
 
 		<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 			{valores.map((v) => <ValueCard icon={v.icon} title={v.title} description={v.description} />)}
 		</div>
+		<p class="mt-8 text-center">
+			<a href="/viandas-empresariales" class="text-small font-semibold text-primary hover:text-primary-dark">
+				Conocé cómo funciona el servicio →
+			</a>
+		</p>
 	</section>
 
 	<section class="bg-cream py-20">
@@ -120,7 +126,7 @@ const historia = [
 	<section class="bg-cream py-20">
 		<div class="mx-auto max-w-wide px-6">
 			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
-				Lo que dicen las empresas que ya confían en nosotros
+				Empresas que llevan años confiando en nosotros
 			</h2>
 			<TestimonialCarousel testimonials={testimonials} />
 		</div>

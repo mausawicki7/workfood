@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import VisualCard from "../components/VisualCard.astro";
 import ValueCard from "../components/ValueCard.astro";
 import ModalityCompare from "../components/ModalityCompare.astro";
 import TestimonialCarousel from "../components/TestimonialCarousel.astro";
 import QuoteForm from "../components/QuoteForm.astro";
-import { site } from "../data/site";
+import Icon from "../components/Icon.astro";
+import { site, url } from "../data/site";
 import { testimonials } from "../data/testimonials";
 
 const razones = [
@@ -26,6 +28,18 @@ const razones = [
 		title: "Puntualidad y flexibilidad",
 		description: "Entrega en el horario acordado, todos los días, para que el almuerzo nunca sea un problema.",
 	},
+	{
+		icon: "basket" as const,
+		title: "500g por vianda",
+		description: "Cada vianda trae 500g de comida casera, pensada para una porción completa.",
+	},
+];
+
+const destacadosEditorial = [
+	"Elaboración propia — cocinamos nosotros, sin tercerizar.",
+	"Cadena de frío desde la cocina hasta tu oficina.",
+	"Opciones para celíacos, hipertensos y dietas estrictas.",
+	"Viandas de prueba antes de contratar.",
 ];
 ---
 
@@ -37,26 +51,53 @@ const razones = [
 		eyebrow="Almuerzos empresariales"
 		title="Viandas empresariales"
 		subtitle="Más de 20 años acompañando empresas de Buenos Aires con nuestro servicio de almuerzo corporativo, en modalidad puerta a puerta o asistida."
-	/>
+		visualIcon="soup"
+		visualLabel="Servicio corporativo"
+	>
+		<div slot="ctas" class="flex flex-wrap gap-3">
+			<a
+				href="#cotizacion"
+				class="rounded-full bg-white px-6 py-3 text-small font-semibold text-primary-dark shadow-lg transition-transform hover:scale-[1.03]"
+			>
+				Pedí tu presupuesto →
+			</a>
+			<a
+				href={site.whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hf-glass rounded-full px-6 py-3 text-small font-semibold text-white transition-transform hover:scale-[1.03]"
+			>
+				Escribinos por WhatsApp
+			</a>
+		</div>
+		<div slot="badge" class="rounded-lg bg-primary-dark px-5 py-3 text-center text-white shadow-lg">
+			<p class="font-display text-xl font-bold leading-none">+20 años</p>
+			<p class="mt-1 text-[0.65rem] uppercase tracking-wide text-white/70">de trayectoria</p>
+		</div>
+	</Hero>
 
-	<section class="mx-auto max-w-wide px-6 pb-20">
-		<p class="max-w-2xl text-medium text-muted">
+	<section class="mx-auto max-w-wide px-6 pb-20 pt-16 sm:pt-20">
+		<p class="max-w-2xl text-medium text-muted" data-reveal>
 			Trabajamos con ingredientes frescos y una amplia variedad de menús, con un servicio de almuerzo corporativo
 			puntual pensado para el ritmo de una oficina. Además, tenemos opciones para necesidades alimenticias
 			distintas: celíacos, hipertensos y dietas estrictas.
 		</p>
 
-		<div class="mt-10 grid gap-6 sm:grid-cols-3">
-			{razones.map((r) => <ValueCard icon={r.icon} title={r.title} description={r.description} />)}
+		<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+			{
+				razones.map((r) => (
+					<VisualCard icon={r.icon} title={r.title} description={r.description} visualLabel={r.title} />
+				))
+			}
 		</div>
 	</section>
 
 	<section class="bg-cream py-20">
 		<div class="mx-auto max-w-wide px-6">
-			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
+			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large" data-reveal>
 				Dos formas de recibir tu almuerzo
 			</h2>
-			<p class="mx-auto mt-3 max-w-xl text-center text-medium text-muted">
+			<p class="mx-auto mt-3 max-w-xl text-center text-medium text-muted" data-reveal>
 				Elegís la modalidad que mejor se adapte a tu empresa.
 			</p>
 			<div class="mt-10">
@@ -67,25 +108,52 @@ const razones = [
 
 	<section class="py-20">
 		<div class="mx-auto max-w-wide px-6">
-			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
-				Empresas que ya resolvieron su comedor con nosotros
-			</h2>
-			<TestimonialCarousel testimonials={testimonials} />
+			<div class="grid gap-6 lg:grid-cols-2">
+				<div class="flex flex-col justify-center gap-5 rounded-lg bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:p-10" data-reveal>
+					<p class="text-small font-semibold uppercase tracking-wide text-accent">Por qué confiar en Workfood</p>
+					<ul class="grid gap-3">
+						{
+							destacadosEditorial.map((item) => (
+								<li class="flex items-start gap-2 text-medium text-ink">
+									<Icon name="leaf" class="mt-1 h-4 w-4 shrink-0 text-primary" />
+									{item}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div
+					class="relative flex h-full flex-col justify-center overflow-hidden rounded-lg bg-primary-dark bg-cover bg-center p-8 text-white sm:p-10"
+					data-reveal
+					style={`background-image: linear-gradient(180deg, rgba(19,68,50,0.6) 0%, rgba(19,68,50,0.88) 100%), url(${url("/images/reviews/empresas-confian.webp")}); transition-delay:120ms;`}
+				>
+					<h2 class="font-display text-large font-semibold">
+						Empresas que ya resolvieron su comedor con nosotros
+					</h2>
+					<TestimonialCarousel testimonials={testimonials} />
+				</div>
+			</div>
 		</div>
 	</section>
 
 	<section class="bg-cream py-20">
 		<div class="mx-auto max-w-wide px-6">
-			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
+			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large" data-reveal>
 				Antes de que lo preguntes
 			</h2>
-			<div class="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+			<div class="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-3" data-reveal-group>
 				<ValueCard
 					icon="package"
 					title="Facturación"
 					description="Facturamos directamente a tu empresa, como corresponde a un servicio corporativo."
 				/>
-				<div class="rounded-lg border border-primary/15 bg-white p-8 shadow-sm">
+				<ValueCard
+					icon="gift"
+					title="Viandas de prueba"
+					description="Antes de contratar, podés probar nuestras viandas para conocer el producto real."
+				/>
+				<div class="rounded-lg border border-primary/15 bg-white p-8 shadow-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(84,172,64,0.35)]">
 					<h3 class="font-display text-lg font-semibold text-primary-dark">¿Tenés una situación puntual?</h3>
 					<p class="mt-2 text-small text-muted">
 						Un evento, una visita, un cambio de última hora: contanos por WhatsApp y te respondemos antes de
@@ -104,12 +172,13 @@ const razones = [
 		</div>
 	</section>
 
-	<section class="pb-20">
-		<div class="mx-auto max-w-wide px-6">
+	<section id="cotizacion" class="scroll-mt-24 pb-20">
+		<div class="mx-auto max-w-wide px-6" data-reveal>
 			<QuoteForm
 				heading="Pedí tu presupuesto"
 				description="Contanos cuántos empleados tiene tu empresa y te armamos una propuesta a medida."
 				showPeopleRange
+				showVisual
 			/>
 		</div>
 	</section>

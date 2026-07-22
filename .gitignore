@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# carpeta de archivos personales sin relación con el proyecto que apareció
+# adentro del repo (PDFs, fotos) — nunca debería subirse a un repo público
+Descargas/

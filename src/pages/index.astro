@@ -1,95 +1,170 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ValueCard from "../components/ValueCard.astro";
+import Hero from "../components/Hero.astro";
+import VisualCard from "../components/VisualCard.astro";
+import FeatureStrip from "../components/FeatureStrip.astro";
+import StoryGalleryInfo from "../components/StoryGalleryInfo.astro";
 import TestimonialCarousel from "../components/TestimonialCarousel.astro";
 import QuoteForm from "../components/QuoteForm.astro";
+import Icon from "../components/Icon.astro";
 import { testimonials } from "../data/testimonials";
-import { site } from "../data/site";
+import { modalities } from "../data/modalities";
+import { site, url } from "../data/site";
+
+const destacados = [
+	{
+		icon: "snowflake" as const,
+		title: "Frescura y cadena de frío",
+		description: "Se preparan el mismo día y viajan en cámara de frío, con certificación SENASA.",
+	},
+	{
+		icon: "calendar" as const,
+		title: "11 platos diarios",
+		description: "Variedad real para que el almuerzo nunca se vuelva rutina.",
+	},
+	{
+		icon: "microwave" as const,
+		title: "Aptos para microondas",
+		description: "Envases con pan y condimentos incluidos, listos para calentar y servir.",
+	},
+	{
+		icon: "salad" as const,
+		title: "Dietas especiales",
+		description: "Menús para celíacos, hipertensos y dietas estrictas.",
+	},
+	{
+		icon: "basket" as const,
+		title: "Pedidos online",
+		description: "Sistema propio para pedir y hacer seguimiento sin llamados.",
+	},
+];
 ---
 
 <BaseLayout
 	title="Workfood — Viandas Empresariales en Buenos Aires"
 	description="Viandas empresariales caseras para el comedor de tu empresa en Buenos Aires. +20 años de trayectoria, puntualidad y modalidad puerta a puerta o asistida. Pedí tu cotización."
 >
-	<section class="mx-auto max-w-wide px-6 pb-20 pt-16 sm:pt-24">
-		<div class="grid items-center gap-12 lg:grid-cols-2">
-			<div>
-				<h1 class="font-display text-xx-large font-semibold leading-[1.05] text-primary-dark">
-					Almuerzos caseros para el comedor de tu empresa
-				</h1>
-				<p class="mt-6 max-w-lg text-medium text-muted">
-					En Workfood llevamos sabor y nutrición al comedor de tu empresa, con almuerzos caseros listos para
-					disfrutar. Si buscás algo para tu casa, conocé Homefood.
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-2">
-					<a
-						href="/viandas-empresariales"
-						class="rounded-lg bg-primary p-5 text-white shadow-md transition-transform hover:scale-[1.02]"
-					>
-						<p class="text-small font-semibold uppercase tracking-wide text-white/70">Almuerzos</p>
-						<p class="mt-1 font-display text-lg font-semibold">Viandas empresariales →</p>
-					</a>
-					<a
-						href={site.homefoodUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="rounded-lg border border-primary/20 bg-cream p-5 text-primary-dark shadow-sm transition-transform hover:scale-[1.02]"
-					>
-						<p class="text-small font-semibold uppercase tracking-wide text-muted">Viandas</p>
-						<p class="mt-1 font-display text-lg font-semibold">Para tu hogar, conocé Homefood →</p>
-					</a>
-				</div>
-			</div>
-
-			<div class="aspect-[4/3] rounded-lg bg-accent-soft shadow-lg lg:aspect-square"></div>
+	<Hero
+		eyebrow="Viandas empresariales"
+		title="Almuerzos caseros para el comedor de tu empresa"
+		subtitle="En Workfood llevamos sabor y nutrición al comedor de tu empresa, con almuerzos caseros listos para disfrutar. Si buscás algo para tu casa, conocé Homefood."
+		visualIcon="utensils"
+		visualLabel="Almuerzo casero"
+	>
+		<div slot="ctas" class="grid gap-3 sm:grid-cols-2">
+			<a
+				href={url("/viandas-empresariales")}
+				class="rounded-lg bg-white p-4 text-primary-dark shadow-lg transition-transform hover:scale-[1.03]"
+			>
+				<p class="text-small font-semibold uppercase tracking-wide text-primary/70">Almuerzos</p>
+				<p class="mt-1 font-display text-lg font-semibold">Viandas empresariales →</p>
+			</a>
+			<a
+				href={site.homefoodUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hf-glass rounded-lg p-4 text-white transition-transform hover:scale-[1.03]"
+			>
+				<p class="text-small font-semibold uppercase tracking-wide text-white/70">Viandas</p>
+				<p class="mt-1 font-display text-lg font-semibold">Para tu hogar, conocé Homefood →</p>
+			</a>
 		</div>
-	</section>
+		<div slot="badge" class="rounded-lg bg-primary-dark px-5 py-3 text-center text-white shadow-lg">
+			<p class="font-display text-xl font-bold leading-none">+20 años</p>
+			<p class="mt-1 text-[0.65rem] uppercase tracking-wide text-white/70">de trayectoria</p>
+		</div>
+		<FeatureStrip
+			slot="strip"
+			items={[
+				{ icon: "chef-hat", label: "Elaboración propia" },
+				{ icon: "calendar", label: "11 platos diarios" },
+				{ icon: "basket", label: "500g por vianda" },
+			]}
+		/>
+	</Hero>
 
 	<section class="bg-cream py-20">
 		<div class="mx-auto max-w-wide px-6">
-			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
-				¿Por qué elegirnos?
-			</h2>
-			<div class="mt-10 grid gap-6 sm:grid-cols-3">
-				<ValueCard
-					icon="compass"
-					title="+20 años de trayectoria"
-					description="Empezamos como un proyecto familiar y hoy resolvemos el almuerzo de empresas de Buenos Aires todos los días."
-				/>
-				<ValueCard
-					icon="clock"
-					title="Puntualidad"
-					description="Entregamos en el horario acordado, todos los días, sin sorpresas para tu equipo."
-				/>
-				<ValueCard
-					icon="leaf"
-					title="Precio sin sacrificar calidad"
-					description="Ingredientes frescos y menús variados, con una relación precio-calidad pensada para empresas."
-				/>
-			</div>
-			<p class="mt-8 text-center">
-				<a href="/nosotros" class="text-small font-semibold text-primary hover:text-primary-dark">
-					Conocé nuestra historia →
+			<div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+				<div>
+					<p class="text-small font-semibold uppercase tracking-wide text-accent">Diferenciales</p>
+					<h2 class="mt-2 font-display text-large font-semibold text-primary-dark sm:text-x-large">
+						Todo lo que necesita el comedor de tu empresa
+					</h2>
+				</div>
+				<a href={url("/viandas-empresariales")} class="text-small font-semibold text-primary hover:text-primary-dark">
+					Ver todo en Viandas Empresariales →
 				</a>
-			</p>
+			</div>
+			<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
+				{
+					destacados.map((d) => (
+						<VisualCard icon={d.icon} title={d.title} description={d.description} visualLabel={d.title} />
+					))
+				}
+			</div>
 		</div>
 	</section>
 
 	<section class="py-20">
 		<div class="mx-auto max-w-wide px-6">
-			<h2 class="text-center font-display text-large font-semibold text-primary-dark sm:text-x-large">
-				Lo que dicen las empresas que ya confían en nosotros
-			</h2>
-			<TestimonialCarousel testimonials={testimonials} />
+			<div class="grid gap-6 lg:grid-cols-2">
+				<div class="flex flex-col justify-between gap-8 rounded-lg bg-primary-dark p-8 text-white sm:p-12" data-reveal>
+					<div>
+						<h2 class="font-display text-large font-semibold">Dos formas de recibir el almuerzo</h2>
+						<p class="mt-3 max-w-lg text-medium text-white/75">
+							Elegís la modalidad que mejor se adapte a tu empresa.
+						</p>
+					</div>
+					<div class="grid gap-4">
+						{
+							modalities.map((m) => (
+								<div class="flex items-start gap-4 rounded-lg bg-white/10 p-5">
+									<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-accent">
+										<Icon name={m.icon} class="h-5 w-5" />
+									</div>
+									<div>
+										<h3 class="font-display text-base font-semibold">{m.title}</h3>
+										<p class="mt-1 text-small text-white/70">{m.shortDescription}</p>
+									</div>
+								</div>
+							))
+						}
+					</div>
+					<a
+						href={url("/viandas-empresariales")}
+						class="inline-flex w-fit items-center gap-1 rounded-full bg-accent px-6 py-3 text-small font-semibold text-white shadow-md transition-transform hover:scale-[1.03]"
+					>
+						Conocé el servicio completo →
+					</a>
+				</div>
+
+				<div
+					class="relative flex h-full flex-col justify-center overflow-hidden rounded-lg bg-primary-dark bg-cover bg-center p-8 text-white sm:p-10"
+					data-reveal
+					style={`background-image: linear-gradient(180deg, rgba(19,68,50,0.6) 0%, rgba(19,68,50,0.88) 100%), url(${url("/images/reviews/empresas-confian.webp")}); transition-delay:120ms;`}
+				>
+					<h2 class="font-display text-large font-semibold">
+						Lo que dicen las empresas que ya confían en nosotros
+					</h2>
+					<TestimonialCarousel testimonials={testimonials} />
+				</div>
+			</div>
 		</div>
 	</section>
 
-	<section class="pb-20">
+	<section class="bg-cream py-20">
 		<div class="mx-auto max-w-wide px-6">
+			<StoryGalleryInfo />
+		</div>
+	</section>
+
+	<section class="py-20">
+		<div class="mx-auto max-w-wide px-6" data-reveal>
 			<QuoteForm
 				heading="Contanos qué necesita tu empresa"
 				description="Sea cual sea el tamaño de tu equipo, te armamos una propuesta de almuerzos a medida. Respondemos por WhatsApp, mail o el formulario."
+				showVisual
 			/>
 		</div>
 	</section>

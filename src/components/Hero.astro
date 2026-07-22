@@ -1,15 +1,89 @@
 ---
+// Hero editorial full-bleed, 2 columnas (~40/60) — texto + composición visual,
+// siguiendo la estructura del hero de Laurel Café & Bakery (ver
+// prompt-maestro-claude-workfood.md §6 y §10.1/§11.1/§12.1) pero con la
+// identidad de Workfood: degradado verde de marca en vez de foto de fondo
+// (todavía no hay fotografía real, ver CLAUDE.md §6), franja de atributos
+// opcional abajo, y una card flotante ("badge") sobre el placeholder visual.
+// Los CTAs, el badge y la franja se pasan por slot para no convertir este
+// componente en una pila interminable de props.
+import { type IconName } from "./Icon.astro";
+import MediaPlaceholder from "./MediaPlaceholder.astro";
+
 interface Props {
 	eyebrow?: string;
 	title: string;
 	subtitle?: string;
+	visualIcon?: IconName;
+	visualLabel?: string;
 }
 
-const { eyebrow, title, subtitle } = Astro.props;
+const { eyebrow, title, subtitle, visualIcon = "utensils", visualLabel } = Astro.props;
+const hasCtas = Astro.slots.has("ctas");
+const hasBadge = Astro.slots.has("badge");
+const hasStrip = Astro.slots.has("strip");
 ---
 
-<section class="mx-auto max-w-wide px-6 pb-16 pt-16 sm:pt-24">
-	{eyebrow && <p class="text-small font-semibold uppercase tracking-wide text-accent">{eyebrow}</p>}
-	<h1 class="mt-3 max-w-3xl font-display text-xx-large font-semibold leading-[1.05] text-primary-dark">{title}</h1>
-	{subtitle && <p class="mt-6 max-w-2xl text-medium text-muted">{subtitle}</p>}
+<section
+	class="hf-full-bleed relative flex min-h-[calc(100svh-7.75rem)] items-center overflow-hidden bg-linear-to-br from-primary-dark via-primary to-primary-dark py-16 sm:min-h-[calc(100svh-8.75rem)] sm:py-20"
+>
+	<div
+		class="pointer-events-none absolute inset-0 opacity-40"
+		style="background: radial-gradient(circle at 15% 20%, rgba(84,172,64,0.35), transparent 55%), radial-gradient(circle at 85% 80%, rgba(84,172,64,0.25), transparent 50%);"
+		aria-hidden="true"
+	>
+	</div>
+	<div class="relative mx-auto flex w-full max-w-wide flex-col gap-10 px-6">
+		<div class="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+			<div>
+				{
+					eyebrow && (
+						<p class="text-small font-semibold uppercase tracking-wide text-accent" data-reveal>
+							{eyebrow}
+						</p>
+					)
+				}
+				<h1
+					class="mt-3 font-display text-xx-large font-semibold leading-[1.05] text-white"
+					data-reveal
+					style="transition-delay:90ms"
+				>
+					{title}
+				</h1>
+				{
+					subtitle && (
+						<p class="mt-6 max-w-lg text-medium text-white/80" data-reveal style="transition-delay:180ms">
+							{subtitle}
+						</p>
+					)
+				}
+				{
+					hasCtas && (
+						<div class="mt-8" data-reveal style="transition-delay:260ms">
+							<slot name="ctas" />
+						</div>
+					)
+				}
+			</div>
+
+			<div class="relative" data-reveal style="transition-delay:150ms">
+				<MediaPlaceholder variant="hero" icon={visualIcon} label={hasBadge ? undefined : visualLabel} />
+				{
+					hasBadge && (
+						<div class="absolute -bottom-6 -right-4 sm:-right-8">
+							<slot name="badge" />
+						</div>
+					)
+				}
+			</div>
+		</div>
+
+		{
+			hasStrip && (
+				<div data-reveal style="transition-delay:340ms">
+					<slot name="strip" />
+				</div>
+			)
+		}
+	</div>
 </section>

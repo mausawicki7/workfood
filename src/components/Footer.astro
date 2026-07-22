@@ -1,5 +1,5 @@
 ---
-import { site } from "../data/site";
+import { site, url } from "../data/site";
 import Icon from "./Icon.astro";
 
 const currentYear = new Date().getFullYear();
@@ -8,10 +8,21 @@ const currentYear = new Date().getFullYear();
 <footer class="bg-primary-dark text-white">
 	<div class="mx-auto grid max-w-wide gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
 		<div>
-			<img src="/workfood-logo-white.svg" alt="Workfood" class="h-16 w-auto" width="175" height="106" />
+			<img src={url("/workfood-logo-white.svg")} alt="Workfood" class="h-[4.5rem] w-auto" width="175" height="106" />
 			<p class="mt-3 text-small text-white/70">
 				+20 años llevando almuerzos ricos y equilibrados a comedores de empresa.
 			</p>
+			<div class="mt-4 flex items-center gap-4 text-small">
+				<a href={site.instagram} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
+					Instagram
+				</a>
+				<a href={site.facebook} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
+					Facebook
+				</a>
+				<a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
+					LinkedIn
+				</a>
+			</div>
 		</div>
 
 		<div>
@@ -61,21 +72,6 @@ const currentYear = new Date().getFullYear();
 				<li>
 					<a href={site.homefoodUrl} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
 						¿Buscás viandas para tu hogar? Conocé Homefood
-					</a>
-				</li>
-				<li>
-					<a href={site.instagram} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
-						Instagram
-					</a>
-				</li>
-				<li>
-					<a href={site.facebook} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
-						Facebook
-					</a>
-				</li>
-				<li>
-					<a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
-						LinkedIn
 					</a>
 				</li>
 			</ul>

@@ -1,0 +1,84 @@
+---
+// Placeholder visual premium — todavía no hay fotografía real del producto/
+// servicio (ver CLAUDE.md §6). Reserva el espacio exacto que ocupará la futura
+// foto (aspect-ratio fijo por variante) con un tratamiento propio de marca
+// (degradé + textura + ícono lineal + watermark), nunca una caja gris vacía.
+// Reemplazar por <img>/<picture> cuando haya fotografía real: la estructura
+// (aspect-ratio + overflow-hidden) no cambia.
+import Icon, { type IconName } from "./Icon.astro";
+
+type Variant = "hero" | "landscape" | "portrait" | "square" | "gallery" | "form";
+
+interface Props {
+	variant?: Variant;
+	icon?: IconName;
+	label?: string;
+	class?: string;
+}
+
+const { variant = "landscape", icon = "utensils", label, class: className } = Astro.props;
+
+const aspect: Record<Variant, string> = {
+	hero: "aspect-[4/3] lg:aspect-[5/4]",
+	landscape: "aspect-[16/10]",
+	portrait: "aspect-[3/4]",
+	square: "aspect-square",
+	gallery: "aspect-square",
+	form: "aspect-[4/5]",
+};
+
+const iconSize: Record<Variant, string> = {
+	hero: "h-14 w-14",
+	landscape: "h-10 w-10",
+	portrait: "h-10 w-10",
+	square: "h-8 w-8",
+	gallery: "h-6 w-6",
+	form: "h-10 w-10",
+};
+---
+
+<div
+	class:list={[
+		"hf-media-placeholder relative isolate overflow-hidden rounded-lg",
+		aspect[variant],
+		className,
+	]}
+	role="img"
+	aria-label={label ? `Espacio reservado para foto: ${label}` : "Espacio reservado para fotografía"}
+>
+	<div class="absolute inset-0 bg-linear-to-br from-accent-soft via-cream to-primary/15"></div>
+	<div class="hf-media-placeholder-texture absolute inset-0 opacity-[0.35]" aria-hidden="true"></div>
+	<div
+		class="pointer-events-none absolute -left-6 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-2xl"
+		aria-hidden="true"
+	>
+	</div>
+	<div
+		class="pointer-events-none absolute -bottom-10 -right-8 h-48 w-48 rounded-full bg-accent/15 blur-2xl"
+		aria-hidden="true"
+	>
+	</div>
+
+	<div class="relative flex h-full w-full flex-col items-center justify-center gap-2 text-primary-dark/70">
+		<Icon name={icon} class:list={[iconSize[variant], "opacity-70"]} />
+	</div>
+
+	<span class="pointer-events-none absolute right-3 top-3 font-display text-[0.7rem] font-semibold tracking-wide text-primary-dark/25" aria-hidden="true">
+		Workfood
+	</span>
+
+	{
+		label && (
+			<span class="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[0.7rem] font-semibold text-primary-dark shadow-sm backdrop-blur-sm">
+				{label}
+			</span>
+		)
+	}
+</div>
+
+<style>
+	.hf-media-placeholder-texture {
+		background-image: radial-gradient(rgba(19, 68, 50, 0.12) 1px, transparent 1px);
+		background-size: 14px 14px;
+	}
+</style>

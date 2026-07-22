@@ -15,11 +15,38 @@ import { site } from "../data/site";
 		eyebrow="Viandas empresariales"
 		title="Pedí tu presupuesto"
 		subtitle="Calidad, puntualidad & precios competitivos."
-	/>
+		visualIcon="truck"
+		visualLabel="Entrega puntual"
+	>
+		<div slot="ctas" class="flex flex-wrap gap-3">
+			<a
+				href="#cotizacion"
+				class="rounded-full bg-white px-6 py-3 text-small font-semibold text-primary-dark shadow-lg transition-transform hover:scale-[1.03]"
+			>
+				Ir al formulario →
+			</a>
+			<a
+				href={site.whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hf-glass rounded-full px-6 py-3 text-small font-semibold text-white transition-transform hover:scale-[1.03]"
+			>
+				Escribinos por WhatsApp
+			</a>
+		</div>
+	</Hero>
+
+	<section id="cotizacion" class="scroll-mt-24 mx-auto max-w-wide px-6 pb-10 pt-16 sm:pt-20" data-reveal>
+		<QuoteForm
+			heading="Escribinos tu consulta"
+			description="Completá el formulario y te respondemos a la brevedad."
+			showVisual
+		/>
+	</section>
 
 	<section class="mx-auto max-w-wide px-6 pb-20">
-		<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
-			<div class="grid gap-6">
+		<div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]" data-reveal-group>
+			<div class="grid gap-5 rounded-lg bg-cream p-6 sm:p-8">
 				<div class="flex items-start gap-3">
 					<Icon name="map-pin" class="mt-1 h-5 w-5 shrink-0 text-primary" />
 					<div>
@@ -43,14 +70,9 @@ import { site } from "../data/site";
 						<a href={`mailto:${site.email}`} class="text-muted hover:text-primary">{site.email}</a>
 					</div>
 				</div>
-
-				<MapEmbed />
 			</div>
 
-			<QuoteForm
-				heading="Escribinos tu consulta"
-				description="Completá el formulario y te respondemos a la brevedad."
-			/>
+			<MapEmbed />
 		</div>
 	</section>
 </BaseLayout>

@@ -1,0 +1,28 @@
+---
+// Card con imagen/placeholder protagonista arriba + título + descripción breve —
+// mismo patrón que el "Featured Menu" de Laurel. Distinta de ValueCard (que es
+// ícono-only, sin espacio de foto) — se usa donde el diseño pide protagonismo
+// visual, ValueCard donde pide densidad de contenido.
+import Icon, { type IconName } from "./Icon.astro";
+import MediaPlaceholder from "./MediaPlaceholder.astro";
+
+interface Props {
+	icon: IconName;
+	title: string;
+	description: string;
+	visualLabel?: string;
+}
+
+const { icon, title, description, visualLabel } = Astro.props;
+---
+
+<div class="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-ink/5 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(84,172,64,0.35)]">
+	<MediaPlaceholder variant="square" icon={icon} label={visualLabel} class="rounded-none" />
+	<div class="flex flex-1 flex-col gap-2 p-5">
+		<div class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-primary">
+			<Icon name={icon} class="h-5 w-5" />
+		</div>
+		<h3 class="font-display text-base font-semibold text-primary-dark">{title}</h3>
+		<p class="text-small text-muted">{description}</p>
+	</div>
+</div>

@@ -1,10 +1,20 @@
+// Prepende el `base` configurado en astro.config.mjs a rutas internas y a
+// assets de public/ — necesario porque en GitHub Pages el sitio no vive en la
+// raíz del dominio (https://mausawicki7.github.io/workfood/), y un href/src
+// escrito a mano como "/contacto" o "/favicon.svg" ignora el base a menos que
+// se arme así. En local (`astro dev`) BASE_URL es "/", así que no cambia nada.
+const base = import.meta.env.BASE_URL;
+export function url(path: string) {
+	if (path === "/") return base;
+	return base + path.replace(/^\//, "");
+}
+
 // Datos de contacto y navegación global.
 export const site = {
 	nav: [
-		{ label: "Inicio", href: "/" },
-		{ label: "Nosotros", href: "/nosotros" },
-		{ label: "Viandas Empresariales", href: "/viandas-empresariales" },
-		{ label: "Contacto", href: "/contacto" },
+		{ label: "Inicio", href: url("/") },
+		{ label: "Viandas Empresariales", href: url("/viandas-empresariales") },
+		{ label: "Contacto", href: url("/contacto") },
 	],
 	portalClientesUrl: "https://clientes.workfood.com.ar",
 	homefoodUrl: "https://homefood.com.ar",

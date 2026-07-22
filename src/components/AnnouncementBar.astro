@@ -1,0 +1,19 @@
+---
+// Barra informativa superior, estilo editorial (ver Laurel Café & Bakery,
+// prompt-maestro-claude-workfood.md §7). Compacta, no compite con el header.
+import { site } from "../data/site";
+---
+
+<div class="hf-announcement bg-primary-dark py-2 text-center text-[0.78rem] font-medium text-white/90">
+	<p>
+		Solicitá viandas de prueba para tu empresa.
+		<a
+			href={site.whatsappUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="ml-1 font-semibold text-accent underline decoration-accent/50 underline-offset-2 transition-colors hover:text-white hover:decoration-white/60"
+		>
+			Escribinos por WhatsApp →
+		</a>
+	</p>
+</div>

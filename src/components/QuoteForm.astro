@@ -4,21 +4,29 @@
 // Pendiente de conectar al endpoint /api/cotizacion + Brevo (Fase 3 del CLAUDE.md) —
 // por ahora valida en cliente y muestra una confirmación local.
 import { site } from "../data/site";
+import MediaPlaceholder from "./MediaPlaceholder.astro";
 
 interface Props {
 	heading?: string;
 	description?: string;
 	showPeopleRange?: boolean;
+	showVisual?: boolean;
 }
 
 const {
 	heading = "Pedí tu presupuesto",
 	description = "Contanos cuántos empleados tiene tu empresa y te armamos una propuesta a medida. Respondemos por WhatsApp, mail o el formulario.",
 	showPeopleRange = false,
+	showVisual = false,
 } = Astro.props;
 ---
 
-<div class="grid gap-10 rounded-lg bg-cream p-8 sm:p-12 lg:grid-cols-2 lg:gap-16">
+<div
+	class:list={[
+		"grid gap-10 rounded-lg bg-cream p-8 sm:p-12 lg:gap-16",
+		showVisual ? "lg:grid-cols-[1fr_1fr_0.65fr]" : "lg:grid-cols-2",
+	]}
+>
 	<div>
 		<h2 class="font-display text-large font-semibold text-primary-dark sm:text-x-large">{heading}</h2>
 		<p class="mt-3 max-w-md text-medium text-muted">{description}</p>
@@ -124,6 +132,8 @@ const {
 			¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.
 		</p>
 	</form>
+
+	{showVisual && <MediaPlaceholder variant="form" icon="soup" label="Tu pedido" class="hidden lg:block" />}
 </div>
 
 <script>

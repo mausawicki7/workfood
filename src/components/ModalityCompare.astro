@@ -1,37 +1,21 @@
 ---
-import Icon, { type IconName } from "./Icon.astro";
-
-interface Modality {
-	icon: IconName;
-	title: string;
-	description: string;
-}
-
-const modalities: Modality[] = [
-	{
-		icon: "package",
-		title: "Puerta a puerta",
-		description:
-			"Se pide con 2 días de antelación para la semana siguiente y llega la totalidad de lo pedido, en envases individuales listos para calentar y servir donde tu empresa lo necesite.",
-	},
-	{
-		icon: "chef-hat",
-		title: "Asistida",
-		description:
-			"Una persona de Workfood calienta y sirve personalmente a cada empleado, para un servicio de comedor completo dentro de la oficina.",
-	},
-];
+import Icon from "./Icon.astro";
+import MediaPlaceholder from "./MediaPlaceholder.astro";
+import { modalities } from "../data/modalities";
 ---
 
-<div class="grid gap-6 sm:grid-cols-2">
+<div class="grid gap-6 sm:grid-cols-2" data-reveal-group>
 	{
 		modalities.map((m) => (
-			<div class="rounded-lg border border-primary/15 bg-white p-8 shadow-sm">
-				<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
-					<Icon name={m.icon} class="h-6 w-6" />
+			<div class="overflow-hidden rounded-lg border border-primary/15 bg-white shadow-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(84,172,64,0.35)]">
+				<MediaPlaceholder variant="landscape" icon={m.icon} label={m.title} class="rounded-none" />
+				<div class="p-8">
+					<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
+						<Icon name={m.icon} class="h-6 w-6" />
+					</div>
+					<h3 class="mt-5 font-display text-lg font-semibold text-primary-dark">{m.title}</h3>
+					<p class="mt-2 text-small text-muted">{m.description}</p>
 				</div>
-				<h3 class="mt-5 font-display text-lg font-semibold text-primary-dark">{m.title}</h3>
-				<p class="mt-2 text-small text-muted">{m.description}</p>
 			</div>
 		))
 	}

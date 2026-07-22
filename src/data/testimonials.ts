@@ -1,5 +1,7 @@
 // Testimonios reales, extraídos de la auditoría del sitio actual (CLAUDE.md §2).
-// Reutilizados tal cual en Inicio y en Viandas Empresariales.
+// Reutilizados tal cual en Inicio y en Viandas Empresariales. La foto de fondo
+// de esta sección es una sola, compartida, puesta a nivel de página (no por
+// testimonio) — ver prompts-reviews.md.
 export interface Testimonial {
 	quote: string;
 	author: string;

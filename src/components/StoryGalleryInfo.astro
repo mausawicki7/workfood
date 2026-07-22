@@ -1,0 +1,52 @@
+---
+// Fila de 3 módulos asimétricos (trayectoria / galería / info práctica) — ver
+// prompt-maestro-claude-workfood.md §10.4. Específico de Inicio, no una página
+// "Nosotros" — cada módulo está orientado a la decisión de compra, no a
+// storytelling institucional.
+import Icon from "./Icon.astro";
+import MediaPlaceholder from "./MediaPlaceholder.astro";
+
+const galeria = [
+	{ icon: "chef-hat" as const, label: "Preparación" },
+	{ icon: "package" as const, label: "Viandas" },
+	{ icon: "utensils" as const, label: "Servicio asistido" },
+	{ icon: "compass" as const, label: "Comedor de empresa" },
+];
+
+const infoPractica = [
+	"Pedidos puerta a puerta con 2 días de anticipación",
+	"Servicio en toda Buenos Aires",
+	"Certificación SENASA",
+	"Atención por WhatsApp",
+];
+---
+
+<div class="grid gap-6 lg:grid-cols-[0.9fr_1fr_0.8fr]" data-reveal-group>
+	<div class="flex flex-col justify-center gap-4 rounded-lg bg-white p-8 shadow-sm ring-1 ring-ink/5">
+		<p class="font-display text-3xl font-semibold text-primary">+20 años</p>
+		<p class="font-display text-lg font-semibold text-primary-dark">Elaboración propia</p>
+		<p class="text-small text-muted">
+			Empezamos como un proyecto familiar y hoy resolvemos el almuerzo de empresas de Buenos Aires todos los días,
+			cocinando nosotros mismos, sin tercerizar.
+		</p>
+	</div>
+
+	<div class="grid grid-cols-2 gap-3">
+		{galeria.map((item) => <MediaPlaceholder variant="gallery" icon={item.icon} label={item.label} />)}
+	</div>
+
+	<div class="flex flex-col gap-4 rounded-lg bg-primary-dark p-8 text-white">
+		<Icon name="clock" class="h-7 w-7 text-accent" />
+		<p class="font-display text-lg font-semibold">Cómo funciona</p>
+		<ul class="grid gap-2 text-small text-white/80">
+			{
+				infoPractica.map((item) => (
+					<li class="flex items-start gap-2">
+						<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+						{item}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</div>

@@ -1,0 +1,28 @@
+---
+// Franja compacta de atributos con ícono lineal — ver prompt-maestro-claude-workfood.md §10.1
+// (franja inferior del hero, inspirada en los 3 badges de "Fresh Ingredients /
+// Artisan Recipes / Made with Love" de Laurel).
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Item {
+	icon: IconName;
+	label: string;
+}
+
+interface Props {
+	items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8">
+	{
+		items.map((item) => (
+			<li class="flex items-center gap-2 text-small font-medium text-white/85">
+				<Icon name={item.icon} class="h-4 w-4 shrink-0 text-accent" />
+				{item.label}
+			</li>
+		))
+	}
+</ul>

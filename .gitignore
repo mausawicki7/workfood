@@ -26,3 +26,6 @@ pnpm-debug.log*
 # carpeta de archivos personales sin relación con el proyecto que apareció
 # adentro del repo (PDFs, fotos) — nunca debería subirse a un repo público
 Descargas/
+
+# notas internas del proyecto — quedan en local, no van al repo público
+CLAUDE.md

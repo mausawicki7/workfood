@@ -11,13 +11,14 @@ interface Props {
 	title: string;
 	description: string;
 	visualLabel?: string;
+	visualSrc?: string;
 }
 
-const { icon, title, description, visualLabel } = Astro.props;
+const { icon, title, description, visualLabel, visualSrc } = Astro.props;
 ---
 
 <div class="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-ink/5 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(84,172,64,0.35)]">
-	<MediaPlaceholder variant="square" icon={icon} label={visualLabel} class="rounded-none" />
+	<MediaPlaceholder variant="square" icon={icon} label={visualLabel} src={visualSrc} alt={visualLabel} class="rounded-none" />
 	<div class="flex flex-1 flex-col gap-2 p-5">
 		<div class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-primary">
 			<Icon name={icon} class="h-5 w-5" />

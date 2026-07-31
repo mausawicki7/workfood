@@ -8,7 +8,7 @@ import { modalities } from "../data/modalities";
 	{
 		modalities.map((m) => (
 			<div class="overflow-hidden rounded-lg border border-primary/15 bg-white shadow-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(84,172,64,0.35)]">
-				<MediaPlaceholder variant="landscape" icon={m.icon} label={m.title} class="rounded-none" />
+				<MediaPlaceholder variant="landscape" icon={m.icon} label={m.title} src={m.src} alt={m.title} class="rounded-none" />
 				<div class="p-8">
 					<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
 						<Icon name={m.icon} class="h-6 w-6" />

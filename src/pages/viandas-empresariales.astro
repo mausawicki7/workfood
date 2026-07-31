@@ -16,22 +16,26 @@ const razones = [
 		title: "Frescura y calidad",
 		description:
 			"Se preparan el mismo día y se transportan con cámara de frío. Contamos con certificación SENASA.",
+		src: "/images/viandas-empresariales/frescura-calidad.webp",
 	},
 	{
 		icon: "calendar" as const,
 		title: "Variedad y gestión práctica",
 		description:
 			"11 platos diarios, envases aptos para microondas con pan y condimentos incluidos, y sistema de gestión de pedidos online.",
+		src: "/images/viandas-empresariales/variedad-gestion-practica.webp",
 	},
 	{
 		icon: "clock" as const,
 		title: "Puntualidad y flexibilidad",
 		description: "Entrega en el horario acordado, todos los días, para que el almuerzo nunca sea un problema.",
+		src: "/images/viandas-empresariales/puntualidad-flexibilidad.webp",
 	},
 	{
 		icon: "basket" as const,
 		title: "500g por vianda",
 		description: "Cada vianda trae 500g de comida casera, pensada para una porción completa.",
+		src: "/images/viandas-empresariales/500g-por-vianda.webp",
 	},
 ];
 
@@ -53,6 +57,7 @@ const destacadosEditorial = [
 		subtitle="Más de 20 años acompañando empresas de Buenos Aires con nuestro servicio de almuerzo corporativo, en modalidad puerta a puerta o asistida."
 		visualIcon="soup"
 		visualLabel="Servicio corporativo"
+		visualSrc="/images/viandas-empresariales/hero-servicio-corporativo.webp"
 	>
 		<div slot="ctas" class="flex flex-wrap gap-3">
 			<a
@@ -86,7 +91,7 @@ const destacadosEditorial = [
 		<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
 			{
 				razones.map((r) => (
-					<VisualCard icon={r.icon} title={r.title} description={r.description} visualLabel={r.title} />
+					<VisualCard icon={r.icon} title={r.title} description={r.description} visualLabel={r.title} visualSrc={r.src} />
 				))
 			}
 		</div>

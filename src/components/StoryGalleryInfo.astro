@@ -7,10 +7,10 @@ import Icon from "./Icon.astro";
 import MediaPlaceholder from "./MediaPlaceholder.astro";
 
 const galeria = [
-	{ icon: "chef-hat" as const, label: "Preparación" },
-	{ icon: "package" as const, label: "Viandas" },
-	{ icon: "utensils" as const, label: "Servicio asistido" },
-	{ icon: "compass" as const, label: "Comedor de empresa" },
+	{ icon: "chef-hat" as const, label: "Preparación", src: "/images/inicio/preparacion.webp" },
+	{ icon: "package" as const, label: "Viandas", src: "/images/inicio/viandas.webp" },
+	{ icon: "utensils" as const, label: "Servicio asistido", src: "/images/inicio/servicio-asistido.webp" },
+	{ icon: "compass" as const, label: "Comedor de empresa", src: "/images/inicio/comedor-empresa.webp" },
 ];
 
 const infoPractica = [
@@ -32,7 +32,7 @@ const infoPractica = [
 	</div>
 
 	<div class="grid grid-cols-2 gap-3">
-		{galeria.map((item) => <MediaPlaceholder variant="gallery" icon={item.icon} label={item.label} />)}
+		{galeria.map((item) => <MediaPlaceholder variant="gallery" icon={item.icon} label={item.label} src={item.src} alt={item.label} />)}
 	</div>
 
 	<div class="flex flex-col gap-4 rounded-lg bg-primary-dark p-8 text-white">

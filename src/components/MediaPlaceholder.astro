@@ -1,11 +1,14 @@
 ---
-// Placeholder visual premium — todavía no hay fotografía real del producto/
-// servicio (ver CLAUDE.md §6). Reserva el espacio exacto que ocupará la futura
-// foto (aspect-ratio fijo por variante) con un tratamiento propio de marca
-// (degradé + textura + ícono lineal + watermark), nunca una caja gris vacía.
-// Reemplazar por <img>/<picture> cuando haya fotografía real: la estructura
-// (aspect-ratio + overflow-hidden) no cambia.
+// Placeholder visual premium — para el producto/servicio que todavía no
+// tiene fotografía real (ver CLAUDE.md §6). Reserva el espacio exacto que
+// ocupará la foto (aspect-ratio fijo por variante) con un tratamiento propio
+// de marca (degradé + textura + ícono lineal + watermark), nunca una caja
+// gris vacía. Pasale `src` (ruta bajo /public/images, sin `base`) apenas
+// haya foto real: renderiza el <img> con la misma estructura de
+// aspect-ratio + overflow-hidden, sin tocar los call sites que aún no
+// tienen imagen.
 import Icon, { type IconName } from "./Icon.astro";
+import { url } from "../data/site";
 
 type Variant = "hero" | "landscape" | "portrait" | "square" | "gallery" | "form";
 
@@ -13,10 +16,12 @@ interface Props {
 	variant?: Variant;
 	icon?: IconName;
 	label?: string;
+	src?: string;
+	alt?: string;
 	class?: string;
 }
 
-const { variant = "landscape", icon = "utensils", label, class: className } = Astro.props;
+const { variant = "landscape", icon = "utensils", label, src, alt, class: className } = Astro.props;
 
 const aspect: Record<Variant, string> = {
 	hero: "aspect-[4/3] lg:aspect-[5/4]",
@@ -37,44 +42,62 @@ const iconSize: Record<Variant, string> = {
 };
 ---
 
-<div
-	class:list={[
-		"hf-media-placeholder relative isolate overflow-hidden rounded-lg",
-		aspect[variant],
-		className,
-	]}
-	role="img"
-	aria-label={label ? `Espacio reservado para foto: ${label}` : "Espacio reservado para fotografía"}
->
-	<div class="absolute inset-0 bg-linear-to-br from-accent-soft via-cream to-primary/15"></div>
-	<div class="hf-media-placeholder-texture absolute inset-0 opacity-[0.35]" aria-hidden="true"></div>
-	<div
-		class="pointer-events-none absolute -left-6 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-2xl"
-		aria-hidden="true"
-	>
-	</div>
-	<div
-		class="pointer-events-none absolute -bottom-10 -right-8 h-48 w-48 rounded-full bg-accent/15 blur-2xl"
-		aria-hidden="true"
-	>
-	</div>
+{
+	src ? (
+		<div
+			class:list={[
+				"hf-media-placeholder relative isolate overflow-hidden rounded-lg",
+				aspect[variant],
+				className,
+			]}
+		>
+			<img
+				src={url(src)}
+				alt={alt ?? label ?? "Workfood"}
+				loading="lazy"
+				decoding="async"
+				class="h-full w-full object-cover"
+			/>
+		</div>
+	) : (
+		<div
+			class:list={[
+				"hf-media-placeholder relative isolate overflow-hidden rounded-lg",
+				aspect[variant],
+				className,
+			]}
+			role="img"
+			aria-label={label ? `Espacio reservado para foto: ${label}` : "Espacio reservado para fotografía"}
+		>
+			<div class="absolute inset-0 bg-linear-to-br from-accent-soft via-cream to-primary/15" />
+			<div class="hf-media-placeholder-texture absolute inset-0 opacity-[0.35]" aria-hidden="true" />
+			<div
+				class="pointer-events-none absolute -left-6 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-2xl"
+				aria-hidden="true"
+			/>
+			<div
+				class="pointer-events-none absolute -bottom-10 -right-8 h-48 w-48 rounded-full bg-accent/15 blur-2xl"
+				aria-hidden="true"
+			/>
 
-	<div class="relative flex h-full w-full flex-col items-center justify-center gap-2 text-primary-dark/70">
-		<Icon name={icon} class:list={[iconSize[variant], "opacity-70"]} />
-	</div>
+			<div class="relative flex h-full w-full flex-col items-center justify-center gap-2 text-primary-dark/70">
+				<Icon name={icon} class:list={[iconSize[variant], "opacity-70"]} />
+			</div>
 
-	<span class="pointer-events-none absolute right-3 top-3 font-display text-[0.7rem] font-semibold tracking-wide text-primary-dark/25" aria-hidden="true">
-		Workfood
-	</span>
-
-	{
-		label && (
-			<span class="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[0.7rem] font-semibold text-primary-dark shadow-sm backdrop-blur-sm">
-				{label}
+			<span class="pointer-events-none absolute right-3 top-3 font-display text-[0.7rem] font-semibold tracking-wide text-primary-dark/25" aria-hidden="true">
+				Workfood
 			</span>
-		)
-	}
-</div>
+
+			{
+				label && (
+					<span class="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[0.7rem] font-semibold text-primary-dark shadow-sm backdrop-blur-sm">
+						{label}
+					</span>
+				)
+			}
+		</div>
+	)
+}
 
 <style>
 	.hf-media-placeholder-texture {

@@ -16,26 +16,31 @@ const destacados = [
 		icon: "snowflake" as const,
 		title: "Frescura y cadena de frío",
 		description: "Se preparan el mismo día y viajan en cámara de frío, con certificación SENASA.",
+		src: "/images/inicio/frescura-cadena-frio.webp",
 	},
 	{
 		icon: "calendar" as const,
 		title: "11 platos diarios",
 		description: "Variedad real para que el almuerzo nunca se vuelva rutina.",
+		src: "/images/inicio/11-platos-diarios.webp",
 	},
 	{
 		icon: "microwave" as const,
 		title: "Aptos para microondas",
 		description: "Envases con pan y condimentos incluidos, listos para calentar y servir.",
+		src: "/images/inicio/aptos-microondas.webp",
 	},
 	{
 		icon: "salad" as const,
 		title: "Dietas especiales",
 		description: "Menús para celíacos, hipertensos y dietas estrictas.",
+		src: "/images/inicio/dietas-especiales.webp",
 	},
 	{
 		icon: "basket" as const,
 		title: "Pedidos online",
 		description: "Sistema propio para pedir y hacer seguimiento sin llamados.",
+		src: "/images/inicio/pedidos-online.webp",
 	},
 ];
 ---
@@ -50,6 +55,7 @@ const destacados = [
 		subtitle="En Workfood llevamos sabor y nutrición al comedor de tu empresa, con almuerzos caseros listos para disfrutar. Si buscás algo para tu casa, conocé Homefood."
 		visualIcon="utensils"
 		visualLabel="Almuerzo casero"
+		visualSrc="/images/inicio/hero-almuerzo-casero.webp"
 	>
 		<div slot="ctas" class="grid gap-3 sm:grid-cols-2">
 			<a
@@ -99,7 +105,7 @@ const destacados = [
 			<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
 				{
 					destacados.map((d) => (
-						<VisualCard icon={d.icon} title={d.title} description={d.description} visualLabel={d.title} />
+						<VisualCard icon={d.icon} title={d.title} description={d.description} visualLabel={d.title} visualSrc={d.src} />
 					))
 				}
 			</div>

@@ -16,9 +16,10 @@ interface Props {
 	subtitle?: string;
 	visualIcon?: IconName;
 	visualLabel?: string;
+	visualSrc?: string;
 }
 
-const { eyebrow, title, subtitle, visualIcon = "utensils", visualLabel } = Astro.props;
+const { eyebrow, title, subtitle, visualIcon = "utensils", visualLabel, visualSrc } = Astro.props;
 const hasCtas = Astro.slots.has("ctas");
 const hasBadge = Astro.slots.has("badge");
 const hasStrip = Astro.slots.has("strip");
@@ -67,7 +68,13 @@ const hasStrip = Astro.slots.has("strip");
 			</div>
 
 			<div class="relative" data-reveal style="transition-delay:150ms">
-				<MediaPlaceholder variant="hero" icon={visualIcon} label={hasBadge ? undefined : visualLabel} />
+				<MediaPlaceholder
+					variant="hero"
+					icon={visualIcon}
+					label={hasBadge ? undefined : visualLabel}
+					src={visualSrc}
+					alt={visualLabel}
+				/>
 				{
 					hasBadge && (
 						<div class="absolute -bottom-6 -right-4 sm:-right-8">

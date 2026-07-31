@@ -13,13 +13,31 @@ const currentYear = new Date().getFullYear();
 				+20 años llevando almuerzos ricos y equilibrados a comedores de empresa.
 			</p>
 			<div class="mt-4 flex items-center gap-4 text-small">
-				<a href={site.instagram} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
+				<a
+					href={site.instagram}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="flex items-center gap-1.5 text-white/80 hover:text-white"
+				>
+					<Icon name="instagram" class="h-4 w-4" />
 					Instagram
 				</a>
-				<a href={site.facebook} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
+				<a
+					href={site.facebook}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="flex items-center gap-1.5 text-white/80 hover:text-white"
+				>
+					<Icon name="facebook" class="h-4 w-4" />
 					Facebook
 				</a>
-				<a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
+				<a
+					href={site.linkedin}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="flex items-center gap-1.5 text-white/80 hover:text-white"
+				>
+					<Icon name="linkedin" class="h-4 w-4" />
 					LinkedIn
 				</a>
 			</div>
@@ -36,9 +54,6 @@ const currentYear = new Date().getFullYear();
 					<a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">
 						WhatsApp: {site.phoneDisplay}
 					</a>
-				</li>
-				<li>
-					<a href={site.phoneHref} class="text-white/80 hover:text-white">{site.phoneDisplay}</a>
 				</li>
 				<li>
 					<a href={`mailto:${site.email}`} class="text-white/80 hover:text-white">{site.email}</a>

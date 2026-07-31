@@ -20,7 +20,6 @@ export const site = {
 	homefoodUrl: "https://homefood.com.ar",
 	whatsappUrl: "https://api.whatsapp.com/send/?phone=5491128368779",
 	phoneDisplay: "+54 9 11 2836-8779",
-	phoneHref: "tel:+5491128368779",
 	email: "info@workfood.com.ar",
 	address: "Gral. Juan Lavalle 3781, B1603AUK Villa Martelli, Provincia de Buenos Aires",
 	facebook: "https://www.facebook.com/ViandasWork",

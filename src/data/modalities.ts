@@ -15,8 +15,9 @@ export const modalities: Modality[] = [
 		icon: "package",
 		title: "Puerta a puerta",
 		description:
-			"Se pide con 2 días de antelación para la semana siguiente y llega la totalidad de lo pedido, en envases individuales listos para calentar y servir donde tu empresa lo necesite.",
-		shortDescription: "Se pide con 2 días de antelación y llega la totalidad de lo pedido, listo para calentar.",
+			"Nos encargamos de llevar tus viandas hasta tu empresa, listas para calentar y disfrutar, en envases individuales con cubiertos, pan y aderezos incluidos.",
+		shortDescription:
+			"Nos encargamos de llevar tus viandas hasta tu empresa, listas para calentar y disfrutar.",
 		src: "/images/viandas-empresariales/modalidad-puerta-a-puerta.webp",
 	},
 	{

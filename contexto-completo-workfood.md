@@ -264,7 +264,7 @@ Campos:
 - **Nombre y apellido** (texto, obligatorio)
 - **Email** (obligatorio)
 - **Teléfono** (obligatorio)
-- **Cantidad de empleados** (select, obligatorio, **solo aparece en la página Viandas Empresariales**) — opciones: 7 a 19 / 20 a 49 / 50 a 100 / +100.
+- **Cantidad de empleados** (select, obligatorio, **solo aparece en la página Viandas Empresariales**) — opciones: 12 a 19 / 20 a 49 / 50 a 100 / +100.
 - **Consulta** (textarea, obligatorio)
 - Botón **"Enviar consulta"** (píldora verde acento).
 
